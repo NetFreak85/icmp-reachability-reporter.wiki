@@ -12,7 +12,7 @@ Detailed Statistics: Reports Round Trip Time (RTT) statistics (minimum, maximum,
 Styled HTML Report: Generates a visually appealing HTML report with status indicators (Reachable, Partial Loss, Unreachable).
 Email Notifications: Sends the HTML report to a specified email address using an SMTP server.
 
-##Prerequisites
+## Prerequisites
 
 To use this script, ensure you have the following installed:
 
@@ -32,16 +32,16 @@ cd icmp-reachability-reporter
 
 
 Configure the Script:Edit the ip_reachability.py script to set up email settings. Update the following variables in the script:
-# Sender Email Address
+"""Sender Email Address"""
 sender_email = ""
 
-# Receiver Email Address
+"""Receiver Email Address"""
 receiver_email = ""
 
-# SMTP Server Address
+"""SMTP Server Address"""
 smtp_server = ""
 
-# SMTP Port
+"""SMTP Port"""
 smtp_port = 25
 
 Note: The script is configured for an unauthenticated SMTP server. If your SMTP server requires authentication, modify the smtplib.SMTP() call and add server.login(username, password) with your credentials.
