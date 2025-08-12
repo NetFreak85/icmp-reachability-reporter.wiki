@@ -4,13 +4,13 @@
 
 The ICMP Reachability Reporter is a Python script designed to perform ICMP (ping) reachability tests on multiple network devices concurrently. It leverages multi-threading for efficiency, collects detailed ping statistics, generates a styled HTML report, and sends the report via email. The script uses the scapy library for packet manipulation, making it a powerful tool for network administrators to monitor device reachability.
 
-## Key Features
+### Key Features
 
-Concurrent Pinging: Tests multiple IP addresses simultaneously using Python's concurrent.futures module.
-YAML Configuration: Configures IP addresses, descriptions, and ICMP parameters via an ip_address.yaml file.
-Detailed Statistics: Reports Round Trip Time (RTT) statistics (minimum, maximum, average) and packet loss.
-Styled HTML Report: Generates a visually appealing HTML report with status indicators (Reachable, Partial Loss, Unreachable).
-Email Notifications: Sends the HTML report to a specified email address using an SMTP server.
+* Concurrent Pinging: Tests multiple IP addresses simultaneously using Python's concurrent.futures module.
+* YAML Configuration: Configures IP addresses, descriptions, and ICMP parameters via an ip_address.yaml file.
+* Detailed Statistics: Reports Round Trip Time (RTT) statistics (minimum, maximum, average) and packet loss.
+* Styled HTML Report: Generates a visually appealing HTML report with status indicators (Reachable, Partial Loss, Unreachable).
+* Email Notifications: Sends the HTML report to a specified email address using an SMTP server.
 
 ## Prerequisites
 
