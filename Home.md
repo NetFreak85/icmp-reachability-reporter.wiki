@@ -1,7 +1,10 @@
-ICMP Reachability Reporter Wiki
-Overview
-The ICMP Reachability Reporter is a Python script designed to perform ICMP (ping) reachability tests on multiple network devices concurrently. It leverages multi-threading for efficiency, collects detailed ping statistics, generates a styled HTML report, and sends the report via email. The script uses the scapy library for packet manipulation and PyYAML for configuration management, making it a powerful tool for network administrators to monitor device reachability.
-Key Features
+# ICMP Reachability Reporter Wiki
+
+## Overview
+
+The ICMP Reachability Reporter is a Python script designed to perform ICMP (ping) reachability tests on multiple network devices concurrently. It leverages multi-threading for efficiency, collects detailed ping statistics, generates a styled HTML report, and sends the report via email. The script uses the scapy library for packet manipulation, making it a powerful tool for network administrators to monitor device reachability.
+
+## Key Features
 
 Concurrent Pinging: Tests multiple IP addresses simultaneously using Python's concurrent.futures module.
 YAML Configuration: Configures IP addresses, descriptions, and ICMP parameters via an ip_address.yaml file.
@@ -9,7 +12,8 @@ Detailed Statistics: Reports Round Trip Time (RTT) statistics (minimum, maximum,
 Styled HTML Report: Generates a visually appealing HTML report with status indicators (Reachable, Partial Loss, Unreachable).
 Email Notifications: Sends the HTML report to a specified email address using an SMTP server.
 
-Prerequisites
+##Prerequisites
+
 To use this script, ensure you have the following installed:
 
 Python 3.x
@@ -20,7 +24,7 @@ PyYAML: For parsing the YAML configuration file.
 Install the required libraries using pip:
 pip install scapy pyyaml
 
-Installation
+## Installation
 
 Clone the Repository:
 git clone https://github.com/NetFreak85/icmp-reachability-reporter.git
@@ -59,7 +63,8 @@ ip_address:
     - ip: "34.147.120.111"
       desription: "Spanish Sport News"
 
-Usage
+## Usage
+
 Run the script from the terminal:
 python ip_reachability.py
 
