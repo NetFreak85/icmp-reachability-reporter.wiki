@@ -33,18 +33,19 @@ cd icmp-reachability-reporter
 
 Configure the Script:Edit the ip_reachability.py script to set up email settings. Update the following variables in the script:
 
-###Sender Email Address
-sender_email = ""
+```python
+   #Sender Email Address
+   sender_email = ""
 
-###Receiver Email Address
-receiver_email = ""
+   #Receiver Email Address
+   receiver_email = ""
 
-###SMTP Server Address
-smtp_server = ""
+   #SMTP Server Address
+   smtp_server = ""
 
-###SMTP Port
-smtp_port = 25
-
+   #SMTP Port
+   smtp_port = 25
+```
 Note: The script is configured for an unauthenticated SMTP server. If your SMTP server requires authentication, modify the smtplib.SMTP() call and add server.login(username, password) with your credentials.
 
 Configure IP Addresses:Create or edit the ip_address.yaml file to list the IP addresses, their descriptions, and ICMP parameters (e.g., packet count, timeout). Example format:
