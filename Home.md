@@ -1,0 +1,2 @@
+ICMP Reachability Script 💻
+This script is a Python-based tool that checks the ICMP (ping) reachability of multiple IP addresses concurrently. It uses threading to execute ping tests in parallel, making it efficient for checking many devices at once. The results of the tests are compiled into an HTML report and sent via email 📧.
