@@ -1,2 +1,148 @@
-ICMP Reachability Script 💻
-This script is a Python-based tool that checks the ICMP (ping) reachability of multiple IP addresses concurrently. It uses threading to execute ping tests in parallel, making it efficient for checking many devices at once. The results of the tests are compiled into an HTML report and sent via email 📧.
+ICMP Reachability Reporter Wiki
+Overview
+The ICMP Reachability Reporter is a Python script designed to perform ICMP (ping) reachability tests on multiple network devices concurrently. It leverages multi-threading for efficiency, collects detailed ping statistics, generates a styled HTML report, and sends the report via email. The script uses the scapy library for packet manipulation and PyYAML for configuration management, making it a powerful tool for network administrators to monitor device reachability.
+Key Features
+
+Concurrent Pinging: Tests multiple IP addresses simultaneously using Python's concurrent.futures module.
+YAML Configuration: Configures IP addresses, descriptions, and ICMP parameters via an ip_address.yaml file.
+Detailed Statistics: Reports Round Trip Time (RTT) statistics (minimum, maximum, average) and packet loss.
+Styled HTML Report: Generates a visually appealing HTML report with status indicators (Reachable, Partial Loss, Unreachable).
+Email Notifications: Sends the HTML report to a specified email address using an SMTP server.
+
+Prerequisites
+To use this script, ensure you have the following installed:
+
+Python 3.x
+Required Python libraries:
+scapy: For sending and receiving ICMP packets.
+PyYAML: For parsing the YAML configuration file.
+
+Install the required libraries using pip:
+pip install scapy pyyaml
+
+Installation
+
+Clone the Repository:
+git clone https://github.com/NetFreak85/icmp-reachability-reporter.git
+cd icmp-reachability-reporter
+
+
+Configure the Script:Edit the ip_reachability.py script to set up email settings. Update the following variables in the script:
+# Sender Email Address
+sender_email = ""
+
+# Receiver Email Address
+receiver_email = ""
+
+# SMTP Server Address
+smtp_server = ""
+
+# SMTP Port
+smtp_port = 25
+
+Note: The script is configured for an unauthenticated SMTP server. If your SMTP server requires authentication, modify the smtplib.SMTP() call and add server.login(username, password) with your credentials.
+
+Configure IP Addresses:Create or edit the ip_address.yaml file to list the IP addresses, their descriptions, and ICMP parameters (e.g., packet count, timeout). Example format:
+
+icmp:
+    count: 5
+    timeout: 2
+    ttl: 100
+    delay_inter_packages: 1
+    verbose: False
+
+ip_address:
+    - ip: "8.8.8.8"
+      description: "Google DNS Public Service"
+    - ip: "151.101.0.81" 
+      description: "UK BBC News"
+    - ip: "34.147.120.111"
+      desription: "Spanish Sport News"
+
+Usage
+Run the script from the terminal:
+python ip_reachability.py
+
+What the Script Does
+
+Reads the IP addresses and parameters from ip_address.yaml.
+Pings each IP address concurrently using a thread pool.
+Collects ping results, including RTT statistics and packet loss.
+Generates a styled HTML report summarizing the results.
+Sends the HTML report to the configured email address.
+Exits.
+
+Code Structure
+The script is organized into several key functions:
+
+ping_ip(ip_info, icmp_params):
+
+Handles ICMP pinging for a single IP address.
+Sends the specified number of packets and measures RTT for successful replies.
+Returns a dictionary with statistics (min RTT, max RTT, avg RTT, packet loss).
+
+
+ICMP_reachability():
+
+Orchestrates concurrent pinging using ThreadPoolExecutor.
+Reads the YAML configuration and submits ping_ip tasks for each IP.
+Collects and returns a list of result dictionaries.
+
+
+generate_network_report_html(data):
+
+Generates a styled HTML report from the ping results.
+Includes status badges (Reachable, Partial Loss, Unreachable) based on packet loss.
+
+
+Main Program:
+
+Calls ICMP_reachability() to gather results.
+Passes results to generate_network_report_html() to create the report.
+Sends the report via email using smtplib.
+
+
+
+Configuration Details
+YAML Configuration (ip_address.yaml)
+The ip_address.yaml file defines the devices to ping and their parameters. Example:
+devices:
+  - ip: 192.168.1.1
+    description: Main Router
+    count: 4
+    timeout: 2
+  - ip: 10.0.0.2
+    description: Server
+    count: 4
+    timeout: 2
+
+
+ip: The IP address to ping.
+description: A human-readable description of the device.
+count: Number of ICMP packets to send.
+timeout: Timeout (in seconds) for each ping.
+
+Email Configuration
+Ensure the SMTP server settings in ip_reachability.py match your environment. For authenticated SMTP servers, add the following after smtplib.SMTP():
+server.login("your_username", "your_password")
+
+Troubleshooting
+
+SMTP Issues: Verify the SMTP server address, port, and authentication requirements. Check firewall settings if the email fails to send.
+Ping Failures: Ensure the target IPs are reachable and that ICMP is not blocked by firewalls.
+Library Errors: Confirm that scapy and PyYAML are installed correctly.
+YAML Errors: Validate the ip_address.yaml file for correct syntax.
+
+Contributing
+Contributions are welcome! To contribute:
+
+Fork the repository.
+Create a new branch (git checkout -b feature/your-feature).
+Make your changes and commit (git commit -m "Add your feature").
+Push to the branch (git push origin feature/your-feature).
+Open a pull request.
+
+License
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/NetFreak85/icmp-reachability-reporter/blob/main/LICENSE) file for details.
+Contact
+For questions or support, open an issue on the [GitHub repository](https://github.com/NetFreak85/icmp-reachability-reporter) or contact the maintainer via email.
