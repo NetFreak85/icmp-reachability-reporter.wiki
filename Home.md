@@ -73,19 +73,22 @@ Configure IP Addresses:Create or edit the ip_address.yaml file to list the IP ad
 ```
 ## Usage
 
-Run the script from the terminal:
-python ip_reachability.py
+Execute the script with python from your terminal:
+```bash
+   python ip_reachability.py
+```
 
-What the Script Does
+## What the Script Does
 
-Reads the IP addresses and parameters from ip_address.yaml.
-Pings each IP address concurrently using a thread pool.
-Collects ping results, including RTT statistics and packet loss.
-Generates a styled HTML report summarizing the results.
-Sends the HTML report to the configured email address.
-Exits.
+1. Reads the IP addresses and parameters from ip_address.yaml.
+2. Pings each IP address concurrently using a thread pool.
+3. Collects ping results, including RTT statistics and packet loss.
+4. Generates a styled HTML report summarizing the results.
+5. Sends the HTML report to the configured email address.
+6. Exits.
 
-Code Structure
+## Code Structure
+
 The script is organized into several key functions:
 
 ping_ip(ip_info, icmp_params):
