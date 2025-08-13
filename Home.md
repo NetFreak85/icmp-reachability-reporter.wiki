@@ -87,35 +87,32 @@ Execute the script with python from your terminal:
 5. Sends the HTML report to the configured email address.
 6. Exits.
 
-### Code Structure
+# Code Structure
 
 The script is organized into several key functions:
 
 * ping_ip(ip_info, icmp_params):
 
-Handles ICMP pinging for a single IP address.
-Sends the specified number of packets and measures RTT for successful replies.
-Returns a dictionary with statistics (min RTT, max RTT, avg RTT, packet loss).
-
+> Handles ICMP pinging for a single IP address.
+> Sends the specified number of packets and measures RTT for successful replies.
+> Returns a dictionary with statistics (min RTT, max RTT, avg RTT, packet loss).
 
 * ICMP_reachability():
 
-Orchestrates concurrent pinging using ThreadPoolExecutor.
-Reads the YAML configuration and submits ping_ip tasks for each IP.
-Collects and returns a list of result dictionaries.
-
+> Orchestrates concurrent pinging using ThreadPoolExecutor.
+> Reads the YAML configuration and submits ping_ip tasks for each IP.
+>Collects and returns a list of result dictionaries.
 
 * generate_network_report_html(data):
 
-Generates a styled HTML report from the ping results.
-Includes status badges (Reachable, Partial Loss, Unreachable) based on packet loss.
-
+> Generates a styled HTML report from the ping results.
+> Includes status badges (Reachable, Partial Loss, Unreachable) based on packet loss.
 
 * Main Program:
 
-Calls ICMP_reachability() to gather results.
-Passes results to generate_network_report_html() to create the report.
-Sends the report via email using smtplib.
+> Calls ICMP_reachability() to gather results.
+> Passes results to generate_network_report_html() to create the report.
+> Sends the report via email using smtplib.
 
 ## Configuration Details
 
