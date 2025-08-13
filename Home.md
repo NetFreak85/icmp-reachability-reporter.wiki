@@ -16,10 +16,10 @@ The ICMP Reachability Reporter is a Python script designed to perform ICMP (ping
 
 To use this script, ensure you have the following installed:
 
-Python 3.x
-Required Python libraries:
-scapy: For sending and receiving ICMP packets.
-PyYAML: For parsing the YAML configuration file.
+* Python 3.x
+* Required Python libraries:
+* Scapy: For sending and receiving ICMP packets.
+* PyYAML: For parsing the YAML configuration file.
 
 Install the required libraries using pip:
 pip install scapy pyyaml
