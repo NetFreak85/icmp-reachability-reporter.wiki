@@ -119,8 +119,7 @@ Sends the report via email using smtplib.
 
 ## Configuration Details
 
-YAML Configuration (ip_address.yaml)
-The ip_address.yaml file defines the devices to ping and their parameters. Example:
+The ip_address.yaml file are defines all the devices (in the ip_address list) with its IPs and a description field, at the same time you can tune some ICMP options in the icmp field, for example count (number of ICMP Echo Request to be sent), timeout, ttl, etc.
 
 ```python
    icmp:
@@ -139,12 +138,9 @@ The ip_address.yaml file defines the devices to ping and their parameters. Examp
          desription: "Spanish Sport News"
 ```
 
-ip: The IP address to ping.
-description: A human-readable description of the device.
-count: Number of ICMP packets to send.
-timeout: Timeout (in seconds) for each ping.
 
-Email Configuration
+# Email Configuration
+
 Ensure the SMTP server settings in ip_reachability.py match your environment. For authenticated SMTP servers, add the following after smtplib.SMTP():
 server.login("your_username", "your_password")
 
