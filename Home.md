@@ -148,15 +148,16 @@ YAML Errors: Validate the ip_address.yaml file for correct syntax.
 
 # Contributing
 
-* Contributions are welcome! To contribute:
+All Contributions are welcome! To help me adding new features or improving my code:
 
-* Fork the repository.
-* Create a new branch (git checkout -b feature/your-feature).
-* Make your changes and commit (git commit -m "Add your feature").
-* Push to the branch (git push origin feature/your-feature).
-* Open a pull request.
+1. Fork the repository.
+2. Create a new branch (git checkout -b feature/your-feature).
+3. Make your changes and commit (git commit -m "Add your feature").
+4. Push to the branch (git push origin feature/your-feature).
+5. Open a pull request.
 
-License
+# License
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/NetFreak85/icmp-reachability-reporter/blob/main/LICENSE) file for details.
-Contact
+
+# Contact
 For questions or support, open an issue on the [GitHub repository](https://github.com/NetFreak85/icmp-reachability-reporter) or contact the maintainer via email.
