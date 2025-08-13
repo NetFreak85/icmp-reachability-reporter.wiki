@@ -30,11 +30,13 @@ pip install scapy pyyaml
 * Clone the Repository:
 
 ```bash
-git clone https://github.com/NetFreak85/icmp-reachability-reporter.git
-cd icmp-reachability-reporter
+   git clone https://github.com/NetFreak85/icmp-reachability-reporter.git
+   cd icmp-reachability-reporter
 ```
 
-Configure the Script:Edit the ip_reachability.py script to set up email settings. Update the following variables in the script:
+## Configure the Script:
+
+* Edit the ip_reachability.py script to set up email settings. Update the following variables in the script:
 
 ```python
    #Sender Email Address
