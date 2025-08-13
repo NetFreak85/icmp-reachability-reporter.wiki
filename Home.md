@@ -87,51 +87,57 @@ Execute the script with python from your terminal:
 5. Sends the HTML report to the configured email address.
 6. Exits.
 
-## Code Structure
+### Code Structure
 
 The script is organized into several key functions:
 
-ping_ip(ip_info, icmp_params):
+* ping_ip(ip_info, icmp_params):
 
 Handles ICMP pinging for a single IP address.
 Sends the specified number of packets and measures RTT for successful replies.
 Returns a dictionary with statistics (min RTT, max RTT, avg RTT, packet loss).
 
 
-ICMP_reachability():
+* ICMP_reachability():
 
 Orchestrates concurrent pinging using ThreadPoolExecutor.
 Reads the YAML configuration and submits ping_ip tasks for each IP.
 Collects and returns a list of result dictionaries.
 
 
-generate_network_report_html(data):
+* generate_network_report_html(data):
 
 Generates a styled HTML report from the ping results.
 Includes status badges (Reachable, Partial Loss, Unreachable) based on packet loss.
 
 
-Main Program:
+* Main Program:
 
 Calls ICMP_reachability() to gather results.
 Passes results to generate_network_report_html() to create the report.
 Sends the report via email using smtplib.
 
+## Configuration Details
 
-
-Configuration Details
 YAML Configuration (ip_address.yaml)
 The ip_address.yaml file defines the devices to ping and their parameters. Example:
-devices:
-  - ip: 192.168.1.1
-    description: Main Router
-    count: 4
-    timeout: 2
-  - ip: 10.0.0.2
-    description: Server
-    count: 4
-    timeout: 2
 
+```python
+   icmp:
+       count: 5
+       timeout: 2
+       ttl: 100
+       delay_inter_packages: 1
+       verbose: False
+
+   ip_address:
+       - ip: "8.8.8.8"
+         description: "Google DNS Public Service"
+       - ip: "151.101.0.81" 
+         description: "UK BBC News"
+       - ip: "34.147.120.111"
+         desription: "Spanish Sport News"
+```
 
 ip: The IP address to ping.
 description: A human-readable description of the device.
