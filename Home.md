@@ -143,12 +143,13 @@ In the ip_address.yaml file are defines all the devices (in the ip_address list)
 
 Ensure the SMTP server settings in the script ip_reachability.py match to your environment. For authenticated SMTP servers, complete the main program with the steps described in the [README.md](https://github.com/NetFreak85/icmp-reachability-reporter/blob/main/README.md) file
 
-Troubleshooting
+# Troubleshooting
 
-SMTP Issues: Verify the SMTP server address, port, and authentication requirements. Check firewall settings if the email fails to send.
-Ping Failures: Ensure the target IPs are reachable and that ICMP is not blocked by firewalls.
-Library Errors: Confirm that scapy and PyYAML are installed correctly.
-YAML Errors: Validate the ip_address.yaml file for correct syntax.
+1. SMTP Issues: Verify the SMTP server address, port, and authentication requirements. 
+2. Check firewall settings if the email fails to send.
+3. Ping Failures: Ensure the target IPs are reachable and that ICMP is not blocked by firewalls.
+4. Library Errors: Confirm that scapy and PyYAML are installed correctly.
+5. YAML Errors: Validate the ip_address.yaml file for correct syntax.
 
 # Contributing
 
