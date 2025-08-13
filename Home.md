@@ -146,14 +146,15 @@ Ping Failures: Ensure the target IPs are reachable and that ICMP is not blocked 
 Library Errors: Confirm that scapy and PyYAML are installed correctly.
 YAML Errors: Validate the ip_address.yaml file for correct syntax.
 
-Contributing
-Contributions are welcome! To contribute:
+# Contributing
 
-Fork the repository.
-Create a new branch (git checkout -b feature/your-feature).
-Make your changes and commit (git commit -m "Add your feature").
-Push to the branch (git push origin feature/your-feature).
-Open a pull request.
+* Contributions are welcome! To contribute:
+
+* Fork the repository.
+* Create a new branch (git checkout -b feature/your-feature).
+* Make your changes and commit (git commit -m "Add your feature").
+* Push to the branch (git push origin feature/your-feature).
+* Open a pull request.
 
 License
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/NetFreak85/icmp-reachability-reporter/blob/main/LICENSE) file for details.
