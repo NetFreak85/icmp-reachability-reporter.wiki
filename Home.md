@@ -119,7 +119,7 @@ Sends the report via email using smtplib.
 
 ## Configuration Details
 
-The ip_address.yaml file are defines all the devices (in the ip_address list) with its IPs and a description field, at the same time you can tune some ICMP options in the icmp field, for example count (number of ICMP Echo Request to be sent), timeout, ttl, etc.
+In the ip_address.yaml file are defines all the devices (in the ip_address list) with its IPs and a description field, at the same time you can tune some ICMP options in the icmp field, for example count (number of ICMP Echo Request to be sent), timeout, ttl, etc.
 
 ```python
    icmp:
@@ -141,8 +141,7 @@ The ip_address.yaml file are defines all the devices (in the ip_address list) wi
 
 # Email Configuration
 
-Ensure the SMTP server settings in ip_reachability.py match your environment. For authenticated SMTP servers, add the following after smtplib.SMTP():
-server.login("your_username", "your_password")
+Ensure the SMTP server settings in the script ip_reachability.py match to your environment. For authenticated SMTP servers, complete the main program with the steps described in the [README.md](https://github.com/NetFreak85/icmp-reachability-reporter/blob/main/README.md) file
 
 Troubleshooting
 
