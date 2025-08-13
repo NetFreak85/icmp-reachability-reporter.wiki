@@ -22,8 +22,9 @@ To use this script, ensure you have the following installed:
 * PyYAML: For parsing the YAML configuration file.
 
 Install the required libraries using pip:
+```python
 pip install scapy pyyaml
-
+```
 ## Installation
 
 Clone the Repository:
